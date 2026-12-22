@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Список дел</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel" id="register-form" hidden>
+        <h1>Регистрация</h1>
+        <form id="register">
+          <label>
+            Имя пользователя
+            <input type="text" name="user" autocomplete="username" required />
+          </label>
+          <label>
+            Пароль
+            <input
+              type="password"
+              name="password"
+              autocomplete="new-password"
+              required
+            />
+          </label>
+          <button type="submit">Зарегистрироваться</button>
+        </form>
+        <p class="error" id="register-error" hidden></p>
+        <p class="switch">
+          Уже есть аккаунт?
+          <a href="#login" id="to-login">Войти</a>
+        </p>
+      </section>
+
+      <section class="panel" id="login-form" hidden>
+        <h1>Вход</h1>
+        <form id="login">
+          <label>
+            Имя пользователя
+            <input type="text" name="user" autocomplete="username" required />
+          </label>
+          <label>
+            Пароль
+            <input
+              type="password"
+              name="password"
+              autocomplete="current-password"
+              required
+            />
+          </label>
+          <button type="submit">Войти</button>
+        </form>
+        <p class="error" id="login-error" hidden></p>
+        <p class="switch">
+          Нет аккаунта?
+          <a href="#register" id="to-register">Зарегистрироваться</a>
+        </p>
+      </section>
+
+      <section class="panel panel-user" id="user-form" hidden>
+        <header class="user-bar">
+          <p class="greeting" id="greeting">Привет</p>
+          <button type="button" id="logout">Выйти</button>
+        </header>
+
+        <form class="add-form" id="add-form">
+          <input
+            type="text"
+            id="title-input"
+            name="title"
+            placeholder="Новая задача"
+            autocomplete="off"
+            required
+          />
+          <button type="submit">Добавить</button>
+        </form>
+
+        <p class="status" id="status" hidden></p>
+        <ul class="task-list" id="task-list"></ul>
+      </section>
+    </main>
+
+    <template id="task-template">
+      <li class="task">
+        <input type="checkbox" class="task-check" aria-label="Выполнено" />
+        <span class="task-title"></span>
+        <button type="button" class="task-delete">Удалить</button>
+      </li>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
